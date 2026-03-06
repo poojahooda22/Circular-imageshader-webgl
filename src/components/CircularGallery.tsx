@@ -109,6 +109,7 @@ class Media {
 
   private _createMesh() {
     this.plane = new THREE.Mesh(this.geometry, this.material)
+    this.plane.renderOrder = 1
     this.scene.add(this.plane)
   }
 
@@ -212,7 +213,7 @@ class Background {
       const mesh = new THREE.Mesh(this.geometry, this.material)
       const s = random(0.75, 1)
       mesh.scale.set(s * 1.6, s * 0.4, 1)
-      mesh.position.z = -1 // behind images
+      mesh.position.z = -5 // well behind images + wave distortion
 
       const x = random(-this.widthTotal / 2, this.widthTotal / 2)
       mesh.position.x = x
